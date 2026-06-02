@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金州勇士隊全員介紹 Golden State Warriors</title>
+    <style>
+        /* 全域樣式設定 */
+        :root {
+            --gsw-blue: #1D428A;
+            --gsw-yellow: #FFC72C;
+            --dark-bg: #111;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Microsoft JhengHei";
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: 60px; /* 為固定導覽列留空間 */
+        }
+
+        /* 固定導覽列 Navbar */
+        nav {
+            background-color: var(--gsw-blue);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: var(--gsw-yellow);
+            font-weight: 900;
+            font-size: 1.3rem;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 15px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gsw-yellow);
+        }
+
+        /* 頁首 Header */
+        header {
+            background: linear-gradient(rgba(29, 66, 138, 0.85), rgba(16, 41, 90, 0.95)), url('https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=1200') no-repeat center/cover;
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 8px solid var(--gsw-yellow);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 區塊標題 */
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--gsw-blue);
+            margin-top: 40px;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--gsw-yellow);
+            padding-left: 15px;
+        }
+
+        /* 網格版型 */
+        .player-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* 球員卡片樣式 */
+        .player-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--gsw-blue);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* 卡片上方 */
+        .card-header {
+            background: linear-gradient(135deg, var(--gsw-blue) 0%, #10295a 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .player-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--gsw-yellow);
+            opacity: 0.9;
+            position: absolute;
+            right: 20px;
+            top: 10px;
+        }
+
+        .player-name-zh {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .player-name-en {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        /* 球員照片樣式 */
+        .player-photo {
+            width: 100%;
+            height: 250px; /* 統一照片高度 */
+            object-fit: cover; /* 確保照片不變形 */
+            object-position: center; /* 照片居中顯示 */
+            border-bottom: 2px solid #eee;
+        }
+
+        /* 卡片下方 */
+        .card-body {
+            padding: 20px;
+            flex-grow: 1; /* 讓內容填滿剩餘空間 */
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 5px;
+        }
+
+        .info-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .player-desc {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #475569;
+            background-color: #f8fafc;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid var(--gsw-yellow);
+        }
+
+        /* 榮譽牆區塊 */
+        .history-section {
+            background-color: #111;
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 50px 0;
+            border-bottom: 6px solid var(--gsw-yellow);
+        }
+
+        .history-title {
+            color: var(--gsw-yellow);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .trophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .trophy-item {
+            background-color: #222;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .trophy-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .trophy-count {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gsw-yellow);
+        }
+
+        /* 外部連結區塊 */
+        .links-section {
+            background-color: #e6edf8;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+
+        .links-section h3 {
+            color: var(--gsw-blue);
+            margin-bottom: 15px;
+        }
+
+        .web-link {
+            display: inline-block;
+            background-color: var(--gsw-blue);
+            color: white;
+            padding: 10px 20px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .web-link:hover {
+            background-color: #10295a;
+            color: var(--gsw-yellow);
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: #111;
+            color: #888;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        /* 響應式微調 */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .nav-links { display: none; } /* 手機端隱藏簡介導覽 */
+            .player-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">GS WARRIORS</a>
+            <ul class="nav-links">
+                <li><a href="#core">核心球員</a></li>
+                <li><a href="#rotation">主力輪替</a></li>
+                <li><a href="#bench">深度板凳</a></li>
+                <li><a href="#history">球隊榮譽</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <h1>GOLDEN STATE WARRIORS</h1>
+        <p>金州勇士隊 ｜ 2025-2026 賽季最新全員名單</p>
+    </header>
+
+    <div class="container">
+
+        <h2 class="section-title" id="core">核心主力與明星球員</h2>
+        <div class="player-grid">
+            
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#30</div>
+                    <div class="player-name-zh">史蒂芬·柯瑞</div>
+                    <div class="player-name-en">Stephen Curry</div>
+                </div>
+                <img src="curry.avif" alt="Stephen Curry" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">控球後衛 (PG)</span></div>
+                    <div class="info-row"><span class="info-label">身高/體重</span><span class="info-value">6呎2吋 / 185磅</span></div>
+                    <div class="player-desc">球隊傳奇真核心，NBA歷史三分王，開創大三分時代的劃時代巨星。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#10</div>
+                    <div class="player-name-zh">吉米·巴特勒</div>
+                    <div class="player-name-en">Jimmy Butler</div>
+                </div>
+                <img src="butler.avif" alt="Jimmy Butler" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">小前鋒 (SF)</span></div>
+                    <div class="info-row"><span class="info-label">身高/體重</span><span class="info-value">6呎7吋 / 230磅</span></div>
+                    <div class="player-desc">明星側翼硬漢，帶來頂級的關鍵球硬解能力與窒息般的防守。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#23</div>
+                    <div class="player-name-zh">卓雷盟·格林</div>
+                    <div class="player-name-en">Draymond Green</div>
+                </div>
+                <img src="green.avif" alt="Draymond Green" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">大前鋒 (PF)</span></div>
+                    <div class="info-row"><span class="info-label">身高/體重</span><span class="info-value">6呎6吋 / 230磅</span></div>
+                    <div class="player-desc">防守體系的核心大腦，擅長組織傳導，是精神上的鐵血支柱。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#7</div>
+                    <div class="player-name-zh">克里斯塔普斯·波爾辛吉斯</div>
+                    <div class="player-name-en">Kristaps Porziņģis</div>
+                </div>
+                <img src="kp.avif" alt="Kristaps Porziņģis" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">中鋒 (C)</span></div>
+                    <div class="info-row"><span class="info-label">身高/體重</span><span class="info-value">7呎2吋 / 240磅</span></div>
+                    <div class="player-desc">獨特的高塔射手，兼具高空護框威力與外線拉開空間的能力。</div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <h2 class="section-title" id="rotation">中流砥柱與重要輪替</h2>
+        <div class="player-grid">
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#2</div>
+                    <div class="player-name-zh">布蘭丁·波傑姆斯基</div>
+                    <div class="player-name-en">Brandin Podziemski</div>
+                </div>
+                <img src="bp.avif" alt="Brandin Podziemski" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">得分後衛 (SG)</span></div>
+                    <div class="player-desc">新生代智慧型後衛，擅長抓籃板、製造進攻犯規與全方位策應。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#31</div>
+                    <div class="player-name-zh">塞斯·柯瑞</div>
+                    <div class="player-name-en">Seth Curry</div>
+                </div>
+                <img src="seth curry.avif" alt="Seth Curry" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">得分後衛 (SG)</span></div>
+                    <div class="player-desc">兄弟齊聚灣區！具備極其高效、穩定的外線接球就投（Catch & Shoot）能力。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#0</div>
+                    <div class="player-name-zh">蓋瑞·裴頓二世</div>
+                    <div class="player-name-en">Gary Payton II</div>
+                </div>
+                <img src="gary payton.avif" alt="Gary Payton II" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">得分後衛 (SG)</span></div>
+                    <div class="player-desc">「小手套」防守侵略性極強，擅長亂戰與空切暴扣，是板凳活力源泉。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#20</div>
+                    <div class="player-name-zh">艾爾·霍福德</div>
+                    <div class="player-name-en">Al Horford</div>
+                </div>
+                <img src="horford.avif" alt="Al Horford" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">中鋒 (C)</span></div>
+                    <div class="player-desc">老將定海神針，高智商防守與更衣室領袖，能提供穩定的外線拉開空間。</div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <h2 class="section-title" id="bench">潛力新秀與板凳深度</h2>
+        <div class="player-grid">
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#4</div>
+                    <div class="player-name-zh">莫塞斯·穆迪</div>
+                    <div class="player-name-en">Moses Moody</div>
+                </div>
+                <img src="moody.avif" alt="Moses Moody" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">得分後衛 (SG)</span></div>
+                    <div class="player-desc">優質 3D 側翼，外線投射穩定，具備優秀的臂展與防守拼勁。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#8</div>
+                    <div class="player-name-zh">狄安東尼·梅爾頓</div>
+                    <div class="player-name-en">De'Anthony Melton</div>
+                </div>
+                <img src="melton.avif" alt="De'Anthony Melton" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">得分後衛 (SG)</span></div>
+                    <div class="player-desc">兼具控球與防守實力的後場大鎖，能有效分擔防守端壓力。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#15</div>
+                    <div class="player-name-zh">吉·桑托斯</div>
+                    <div class="player-name-en">Gui Santos</div>
+                </div>
+                <img src="santos.avif" alt="Gui Santos" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">大前鋒 (F)</span></div>
+                    <div class="player-desc">來自巴西的前鋒，打球積極、衝擊力強，具備出色的無球跑動。</div>
+                </div>
+            </div>
+
+            <div class="player-card">
+                <div class="card-header">
+                    <div class="player-number">#21</div>
+                    <div class="player-name-zh">昆汀·波斯特</div>
+                    <div class="player-name-en">Quinten Post</div>
+                </div>
+                <img src="post.avif" alt="Quinten Post" class="player-photo">
+                <div class="card-body">
+                    <div class="info-row"><span class="info-label">位置</span><span class="info-value">中鋒 (C)</span></div>
+                    <div class="player-desc">具備外線投射潛力的年輕白人長人，持續累積禁區對抗經驗。</div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="history-section" id="history">
+            <h2 class="history-title">🏆 金州勇士隊 榮譽牆</h2>
+            <p style="text-align: center; color: #aaa;">創立於 1946 年，底淵深厚的總冠軍豪門級球隊</p>
+            
+            <div class="trophy-grid">
+                <div class="trophy-item">
+                    <div class="trophy-icon">🏆</div>
+                    <div class="trophy-count">7 次</div>
+                    <div style="color: #eee; font-size: 0.9rem;">NBA 總冠軍</div>
+                </div>
+                <div class="trophy-item">
+                    <div class="trophy-icon">👑</div>
+                    <div class="trophy-count">12 次</div>
+                    <div style="color: #eee; font-size: 0.9rem;">西區聯盟冠軍</div>
+                </div>
+                <div class="trophy-item">
+                    <div class="trophy-icon">⭐</div>
+                    <div class="trophy-count">73 勝</div>
+                    <div style="color: #eee; font-size: 0.9rem;">歷史單季常規賽勝場紀錄</div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="links-section">
+            <h3>想要查詢最即時的數據與新聞嗎？</h3>
+            <p>點擊下方連結前往官方與各大權威數據網站：</p>
+            <a href="https://www.nba.com/team/1610612744/warriors" target="_blank" class="web-link">NBA 勇士官網名單</a>
+            <a href="https://basketball.realgm.com/nba/teams/Golden-State-Warriors/9/Rosters/Regular/2026" target="_blank" class="web-link">RealGM 薪資與陣容</a>
+            <a href="https://www.basketball-reference.com/teams/GSW/2026.html" target="_blank" class="web-link">Basketball Reference 數據庫</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Golden State Warriors 粉絲自主蒐集整理網頁 ｜ 僅供學習與交流使用</p>
+    </footer>
+
+</body>
+</html>
